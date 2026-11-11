@@ -4,329 +4,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab3 — IT коледж Львівської політехніки</title>
-    <style>
-        :root {
-            --bg: #f4f6fb;
-            --card: #ffffff;
-            --text: #1f2937;
-            --muted: #5b6475;
-            --accent: #d32f2f;
-            --accent-dark: #a92323;
-            --border: #dbe2ee;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
-            line-height: 1.65;
-            color: var(--text);
-            background: var(--bg);
-        }
-
-        header,
-        main,
-        footer {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        header {
-            padding-top: 40px;
-            padding-bottom: 4px;
-        }
-
-        h1 {
-            margin: 0 0 8px;
-            font-size: 2.1rem;
-            line-height: 1.2;
-        }
-
-        h2 {
-            margin-top: 0;
-            font-size: 1.45rem;
-        }
-
-        .subtitle {
-            margin: 0;
-            color: var(--muted);
-        }
-
-        section,
-        aside {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            margin-top: 24px;
-            box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
-        }
-
-        .logo-section {
-            text-align: center;
-        }
-
-        .logo-section img {
-            max-width: 100%;
-            height: 300px;
-            object-fit: contain;
-        }
-
-        .about-list {
-            margin: 0 0 20px;
-            padding-left: 22px;
-        }
-
-        .about-list li + li {
-            margin-top: 6px;
-        }
-
-        .subscribe-btn {
-            display: inline-block;
-            padding: 12px 26px;
-            border-radius: 999px;
-            background: var(--accent);
-            color: #ffffff;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background 0.2s ease;
-        }
-
-        .subscribe-btn:hover {
-            background: var(--accent-dark);
-            color: #ffffff;
-        }
-
-        .lab-video {
-            display: block;
-            width: 80%;
-            height: 540px;
-            margin: 0 auto;
-            background: #000000;
-            border-radius: 10px;
-            object-fit: contain;
-        }
-
-        audio {
-            width: 100%;
-        }
-
-        .media-frame {
-            position: relative;
-            width: 100%;
-        }
-
-        .media-frame iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            border-radius: 10px;
-        }
-
-        .youtube-frame {
-            height: 500px;
-        }
-
-        .map-frame {
-            height: 480px;
-        }
-
-        .preview-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .preview-list a {
-            display: block;
-            height: 100%;
-            color: inherit;
-            text-decoration: none;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            background: #ffffff;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .preview-list a:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(31, 41, 55, 0.14);
-        }
-
-        .preview-list img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-        }
-
-        .preview-title {
-            display: block;
-            padding: 12px 14px;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        footer {
-            padding-top: 28px;
-            padding-bottom: 40px;
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        @media (max-width: 720px) {
-            .lab-video {
-                width: 100%;
-                height: auto;
-                aspect-ratio: 16 / 9;
-            }
-
-            .youtube-frame,
-            .map-frame {
-                height: 320px;
-            }
-        }
-    </style>
+    <title>Lab3</title>
 </head>
 
 <body>
-
     <header>
         <h1>IT коледж Львівської політехніки</h1>
-        <p class="subtitle">
-            Офіційний YouTube-канал навчального закладу —
-            <a href="https://www.youtube.com/@itcollegelviv" target="_blank" rel="noopener">@itcollegelviv</a>
-        </p>
     </header>
 
     <main>
-
-        <section class="logo-section">
-            <img src="Files/logo.jpg" alt="Логотип IT коледжу Львівської політехніки" height="300">
+        <section>
+            <img src="Files/logo.jpg" alt="Logo" height="300">
         </section>
 
         <section>
-            <h2>Про коледж</h2>
-            <p>
-                IT коледж Львівської політехніки — це сучасний заклад фахової
-                передвищої освіти, який готує фахівців у галузі інформаційних
-                технологій. Тут студенти здобувають практичні навички, беруть
-                участь у проєктах та розвивають творче мислення.
-            </p>
-            <ul class="about-list">
-                <li>🔷 фахова передвища освіта;</li>
-                <li>🔷 державний диплом;</li>
-                <li>🔷 вступ після 9 і 11 класу;</li>
-                <li>🔷 стипендія та гуртожиток;</li>
-                <li>🔷 спорт, англійська мова та студентське життя.</li>
+            <h2>Опис</h2>
+            <p>IT коледж Львівської політехніки</p>
+            <ul>
+                <li>🔷фахова передвища освіта</li>
+                <li>🔷державний диплом</li>
+                <li>🔷вступ після 9 і 11 класу</li>
+                <li>🔷стипендія та гуртожитки</li>
+                <li>❤️спорт і англійська</li>
             </ul>
-            <a class="subscribe-btn" href="https://www.youtube.com/@itcollegelviv" target="_blank" rel="noopener">
-                Підписатися
-            </a>
+            <button>Підписатися</button>
         </section>
 
         <section>
-            <h2>Відео про коледж</h2>
-            <video class="lab-video" controls preload="metadata">
-                <source src="Files/video.mp4" type="video/mp4">
-                Ваш браузер не підтримує відтворення відео.
-                <a href="Files/video.mp4">Завантажити відеофайл</a>.
-            </video>
+            <h2>Відео</h2>
+            <video src="Files/video.mp4" controls width="80%" height="540"></video>
         </section>
 
         <section>
-            <h2>Аудіозапис</h2>
-            <audio controls preload="metadata">
-                <source src="Files/audio.m4a" type="audio/mp4">
-                Ваш браузер не підтримує відтворення аудіо.
-                <a href="Files/audio.m4a">Завантажити аудіофайл</a>.
-            </audio>
+            <h2>Аудіо</h2>
+            <audio src="Files/audio.m4a" controls></audio>
         </section>
 
         <section>
-            <h2>Відео про навчання в коледжі</h2>
-            <div class="media-frame youtube-frame">
-                <iframe src="https://www.youtube.com/embed/3NC1zuyPi-w"
-                    title="Коледж — це не просто пари, це люди"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-            </div>
+            <h2>Відео з ютубу</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/3NC1zuyPi-w"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </section>
 
         <section>
             <h2>Музеї та театри Львова</h2>
-            <p>
-                Інтерактивна карта Львова з музеями та театрами, створена в
-                сервісі Google My Maps. Карту можна переглянути в повному розмірі
-                за <a href="https://www.google.com/maps/d/viewer?mid=11sIoc5ERf8s0bRmVo0E-gpdkJxqU446K"
-                    target="_blank" rel="noopener">посиланням</a>.
-            </p>
-            <div class="media-frame map-frame">
-                <!-- Публічна карта Google My Maps. Щоб використати власну карту,
-                     замініть значення mid у src на ID своєї карти з Google My Maps. -->
-                <iframe
-                    src="https://www.google.com/maps/d/embed?mid=11sIoc5ERf8s0bRmVo0E-gpdkJxqU446K&ehbc=2E312F&hl=uk"
-                    title="Музеї та театри Львова — Google My Maps"
-                    allowfullscreen loading="lazy"></iframe>
-            </div>
+            <iframe src="https://www.google.com/maps/d/embed?mid=11sIoc5ERf8s0bRmVo0E-gpdkJxqU446K&ehbc=2E312F&hl=uk"
+                width="640" height="480"></iframe>
         </section>
 
         <aside>
-            <h2>Ще відео з каналу</h2>
-            <ul class="preview-list">
-                <li>
-                    <a href="https://www.youtube.com/watch?v=-zCkzxV9hO8" target="_blank" rel="noopener">
-                        <img src="https://img.youtube.com/vi/-zCkzxV9hO8/hqdefault.jpg"
-                            alt="Прев'ю відео «З новим навчальним роком!»" loading="lazy">
-                        <span class="preview-title">🎓 З новим навчальним роком!</span>
+            <ul>
+                <li><a href="https://www.youtube.com/watch?v=-zCkzxV9hO8"> <img
+                            src="https://img.youtube.com/vi/-zCkzxV9hO8/default.jpg" alt="З новим навчальним роком!"
+                            width="300">
+                        <p>З новим навчальним роком!</p>
                     </a>
                 </li>
-                <li>
-                    <a href="https://www.youtube.com/watch?v=3NC1zuyPi-w" target="_blank" rel="noopener">
-                        <img src="https://img.youtube.com/vi/3NC1zuyPi-w/hqdefault.jpg"
-                            alt="Прев'ю відео «Коледж — це не просто пари, це люди»" loading="lazy">
-                        <span class="preview-title">Коледж — це не просто пари, це люди.</span>
+
+                <li><a href="https://www.youtube.com/watch?v=3NC1zuyPi-w"> <img
+                            src="https://img.youtube.com/vi/3NC1zuyPi-w/default.jpg"
+                            alt="Коледж - це не просто пари, це люди." width="300">
+                        <p>Коледж - це не просто пари, це люди.</p>
                     </a>
                 </li>
-                <li>
-                    <a href="https://www.youtube.com/watch?v=yiXn2FopYdg" target="_blank" rel="noopener">
-                        <img src="https://img.youtube.com/vi/yiXn2FopYdg/hqdefault.jpg"
-                            alt="Прев'ю відео «Відео привітання для випускників 2024 р.»" loading="lazy">
-                        <span class="preview-title">Відео привітання для випускників 2024 р.</span>
+
+                <li><a href="https://www.youtube.com/watch?v=yiXn2FopYdg"> <img
+                            src="https://img.youtube.com/vi/yiXn2FopYdg/default.jpg"
+                            alt="Відео привітання для випускників 2024 р." width="300">
+                        <p>Відео привітання для випускників 2024 р.</p>
                     </a>
                 </li>
-                <li>
-                    <a href="https://www.youtube.com/watch?v=umcT2QRNh3U" target="_blank" rel="noopener">
-                        <img src="https://img.youtube.com/vi/umcT2QRNh3U/hqdefault.jpg"
-                            alt="Прев'ю відео «Цікаві факти про мам»" loading="lazy">
-                        <span class="preview-title">💐 Цікаві факти про мам.</span>
+
+                <li><a href="https://www.youtube.com/watch?v=umcT2QRNh3U"> <img
+                            src="https://img.youtube.com/vi/umcT2QRNh3U/default.jpg" alt="Цікаві факти про мам."
+                            width="300">
+                        <p>Цікаві факти про мам.</p>
                     </a>
                 </li>
-                <li>
-                    <a href="https://www.youtube.com/watch?v=YeACtT0uOdY" target="_blank" rel="noopener">
-                        <img src="https://img.youtube.com/vi/YeACtT0uOdY/hqdefault.jpg"
-                            alt="Прев'ю відео «Студрада IT коледжу вітає з Великоднем»" loading="lazy">
-                        <span class="preview-title">Студрада IT коледжу вітає з Великоднем!</span>
+
+                <li><a href="https://www.youtube.com/watch?v=YeACtT0uOdY"> <img
+                            src="https://img.youtube.com/vi/YeACtT0uOdY/default.jpg"
+                            alt="Студрада IT коледжу вітає з Великоднем!" width="300">
+                        <p>Студрада IT коледжу вітає з Великоднем!</p>
                     </a>
                 </li>
             </ul>
         </aside>
-
     </main>
-
-    <footer>
-        <p>© 2026 IT коледж Львівської політехніки. Лабораторна робота №3.</p>
-    </footer>
 
 </body>
 
