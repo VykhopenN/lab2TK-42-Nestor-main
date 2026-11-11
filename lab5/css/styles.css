@@ -1,0 +1,160 @@
+/* =========================================================
+   Lab5. CSS. Робота з блочною моделлю
+   Варіант 2: header#logos_container (сайт https://lpnu.ua/)
+   ========================================================= */
+
+/* ---------- Блочна модель: однаковий box-sizing ---------- */
+* {
+    box-sizing: border-box;
+}
+
+/* Bootstrap на сайті lpnu.ua задає html font-size: 10px,
+   тому 1rem = 10px */
+html {
+    font-size: 10px;
+}
+
+/* ---------- Шрифти та кольори сторінки ---------- */
+body {
+    margin: 0;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+    font-size: 1.6rem;
+    /* 16px */
+    font-weight: 400;
+    line-height: 1.42857143;
+    color: #333333;
+    background-color: #ffffff;
+}
+
+a {
+    color: #337ab7;
+    text-decoration: none;
+}
+
+a:hover,
+a:focus {
+    color: #23527c;
+    text-decoration: underline;
+}
+
+/* ---------- Контейнер (Bootstrap 3) ---------- */
+.container {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.container::before,
+.container::after {
+    display: table;
+    content: " ";
+}
+
+.container::after {
+    clear: both;
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: 970px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1170px;
+    }
+}
+
+/* ---------- Рядок і колонки ---------- */
+.row {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.row::before,
+.row::after {
+    display: table;
+    content: " ";
+}
+
+.row::after {
+    clear: both;
+}
+
+.col-xs-4 {
+    position: relative;
+    float: left;
+    width: 33.3333%;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* ---------- Зображення ---------- */
+.img-responsive {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- Блок header#logos_container ---------- */
+#logos_container {
+    /* padding: 0.75rem 0 = 7.5px зверху і знизу */
+    padding: 0.75rem 0;
+    background-color: #ffffff;
+}
+
+#logos_container a {
+    text-align: center;
+}
+
+#logos_container img {
+    width: 150px;
+    height: auto;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 992px) {
+    #logos_container {
+        /* padding: 1rem 0 = 10px зверху і знизу */
+        padding: 1rem 0;
+    }
+
+    #logos_container img {
+        width: 175px;
+    }
+}
+
+/* ---------- Текстова частина сторінки ---------- */
+main {
+    padding-top: 30px;
+    padding-bottom: 10px;
+}
+
+main h1 {
+    margin: 0 0 15px;
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+main p {
+    margin: 0 0 12px;
+}
+
+footer {
+    padding-top: 15px;
+    padding-bottom: 30px;
+    color: #777777;
+    font-size: 1.4rem;
+    border-top: 1px solid #eeeeee;
+}
