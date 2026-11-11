@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab5 — CSS. Блочна модель</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- header#logos_container скопійований з https://lpnu.ua/ (2-й варіант) -->
+    <header id="logos_container" role="link" aria-label="Featured University Units">
+        <div class="container">
+            <div class="region region-logos">
+                <section id="block-selectedunits" class="block block-block-content clearfix">
+                    <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item">
+                        <div class="row">
+                            <div class="col-xs-4">
+                                <a href="https://tsus.lpnu.ua/">
+                                    <img class="img-responsive" src="images/LPNU_logo_tech-startup-school.png"
+                                        alt="Логотип Tech Startup School">
+                                </a>
+                            </div>
+                            <div class="col-xs-4">
+                                <a href="https://techbs.lpnu.ua/">
+                                    <img class="img-responsive" src="images/LPNU_logo_tech-business-school.png"
+                                        alt="Логотип Tech Business School">
+                                </a>
+                            </div>
+                            <div class="col-xs-4">
+                                <a href="http://tsus.lpnu.ua/sid">
+                                    <img class="img-responsive" src="images/LPNU_logo_SID-city-scientific-park.png"
+                                        alt="Логотип наукового парку SID City">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Лабораторна робота №5</h1>
+        <p>CSS. Робота з блочною моделлю. Інструменти веб-розробки Developer tools.</p>
+        <p>
+            Варіант 2 — блок <code>header#logos_container</code> з головної сторінки
+            <a href="https://lpnu.ua/">Національного університету «Львівська політехніка»</a>.
+        </p>
+    </main>
+
+    <footer class="container">
+        <p>© 2026 IT коледж Львівської політехніки. Лабораторна робота №5.</p>
+    </footer>
+
+</body>
+
+</html>
