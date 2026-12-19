@@ -1,379 +1,401 @@
-// Lab8: SCSS для створення адаптивних стилів
-// Варіант 3: header#featured_container
+// =========================================================
+// Лабораторна робота №8. Використання SCSS для створення
+// адаптивних стилів. Варіант 3: header#featured_container.
+// Вихідний CSS лабораторної роботи №7 переписано на SCSS:
+// додано змінні, вкладеність, мапу брейкпоінтів і міксин.
+// =========================================================
+@use "sass:map";
 
-// Змінні кольорів
+// ---------- Змінні ----------
 $primary-color: #2e3192;
 $secondary-color: #00a1e4;
 $text-color: #333333;
-$muted-color: #444444;
-$grey-bg: #c2c2c2;
+
 $dark-blue: #252775;
-$link-color: #337ab7;
-$link-hover: #23527c;
+$grey: #c2c2c2;
+$muted: #444444;
+$white: #ffffff;
 
-// Змінні шрифтів
-$font-main: "Roboto", Arial, Helvetica, sans-serif;
-$font-heading: "Roboto Condensed", Arial, Helvetica, sans-serif;
+// ---------- Розміри шрифтів ----------
+$font-size-base: 1.6rem;
+$font-size-small: 1.3rem;
+$font-size-h2: 2rem;
+$font-size-h3: 1.8rem;
+$font-size-section-title: 2.2rem;
 
-// Breakpoints
+// ---------- Брейкпоінти та міксин ----------
 $breakpoints: (
-  mobile: 576px,
-  tablet: 768px,
-  desktop: 1024px
+    mobile: 576px,
+    tablet: 768px,
+    desktop: 1024px
 );
 
-// Міксин для медіа-запитів
 @mixin respond-to($breakpoint) {
-  @if map-has-key($breakpoints, $breakpoint) {
-    @media (min-width: map-get($breakpoints, $breakpoint)) {
-      @content;
+    @if map.has-key($breakpoints, $breakpoint) {
+        @media (min-width: map.get($breakpoints, $breakpoint)) {
+            @content;
+        }
     }
-  }
 }
 
+// ---------- Базові стилі ----------
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
+// Bootstrap на сайті lpnu.ua задає html font-size: 10px,
+// тому 1rem = 10px
 html {
-  font-size: 10px;
-  scroll-behavior: smooth;
+    font-size: 10px;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  font-family: $font-main;
-  font-size: 1.6rem;
-  font-weight: 400;
-  line-height: 1.42857143;
-  color: $text-color;
-  background-color: #ffffff;
+    margin: 0;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+    font-size: $font-size-base;
+    font-weight: 400;
+    line-height: 1.42857143;
+    color: $text-color;
+    background-color: $white;
 }
 
 img {
-  max-width: 100%;
-  height: auto;
+    max-width: 100%;
+    height: auto;
 }
 
 a {
-  color: $link-color;
-  text-decoration: none;
+    color: $primary-color;
+    text-decoration: none;
 
-  &:hover,
-  &:focus {
-    color: $link-hover;
-    text-decoration: underline;
-  }
-}
-
-.container {
-  width: 100%;
-  max-width: 1170px;
-  margin-right: auto;
-  margin-left: auto;
-  padding-right: 15px;
-  padding-left: 15px;
-}
-
-#featured_container {
-  position: relative;
-  background: $grey-bg;
-
-  &::before {
-    display: block;
-    width: 100%;
-    height: 2px;
-    content: "";
-    background: linear-gradient(to right, #979797 0%, $grey-bg 50%, #979797 100%);
-  }
-
-  a {
-    &:link,
-    &:visited,
     &:hover,
-    &:active {
-      color: #ffffff;
-      text-decoration: none;
+    &:focus {
+        color: #23527c;
+        text-decoration: underline;
     }
+}
 
-    &:hover img,
-    &:focus img {
-      opacity: 1;
-    }
-
-    &:hover .shadow_featured,
-    &:focus .shadow_featured {
-      opacity: 0.1;
-    }
-
-    &:hover h2 span,
-    &:focus h2 span {
-      background-color: $secondary-color;
-    }
-  }
-
-  h2 {
-    position: relative;
-    z-index: 2;
+// ---------- Контейнер (Bootstrap 3) ----------
+.container {
     width: 100%;
-    margin: 0;
-    padding: 2rem;
-    border-bottom: 2px solid #ffffff;
-    font-family: $font-heading;
-    font-size: 2rem;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 1.25;
+    max-width: 1170px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 15px;
+    padding-left: 15px;
+}
 
-    span {
-      padding: 0.3rem 0.5rem;
-      color: #ffffff;
-      background-color: $dark-blue;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-      transition: background-color 2s ease-out;
+// =========================================================
+// 1. header#featured_container — FLEXBOX
+// =========================================================
+#featured_container {
+    position: relative;
+    background: $grey;
+
+    // Декоративна градієнтна смуга над блоком, як на lpnu.ua
+    &::before {
+        display: block;
+        width: 100%;
+        height: 2px;
+        content: "";
+        background: linear-gradient(to right, #979797 0%, $grey 50%, #979797 100%);
     }
-  }
+
+    a {
+
+        &:link,
+        &:visited,
+        &:hover,
+        &:active {
+            color: $white;
+            text-decoration: none;
+        }
+
+        &:hover img,
+        &:focus img {
+            opacity: 1;
+        }
+
+        &:hover .shadow_featured,
+        &:focus .shadow_featured {
+            opacity: 0.1;
+        }
+
+        &:hover h2 span,
+        &:focus h2 span {
+            background-color: $secondary-color;
+        }
+    }
+
+    // Заголовок новини поверх зображення
+    h2 {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        margin: 0;
+        padding: 2rem;
+        border-bottom: 2px solid $white;
+        font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+        font-size: $font-size-h2;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.25;
+
+        span {
+            padding: 0.3rem 0.5rem;
+            color: $white;
+            background-color: $dark-blue;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            transition: background-color 2s ease-out;
+        }
+
+        @include respond-to(mobile) {
+            font-size: 2.2rem;
+        }
+
+        @include respond-to(tablet) {
+            font-size: $font-size-h2;
+        }
+
+        @include respond-to(desktop) {
+            padding: 1.5rem;
+            font-size: 1.8rem;
+        }
+    }
 }
 
+// Флекс-контейнер карток
 .featured-flex {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 2.5rem;
-  margin: 0;
-  padding-top: 3rem;
-  padding-bottom: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 2.5rem;
+    margin: 0;
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
 }
 
+// Картка: 1 колонка на мобільних, 2 на планшетах, 4 на десктопах
 .featured-card {
-  flex: 1 1 100%;
-  min-width: 0;
-  animation: fade-in-up 0.8s ease-out both;
+    flex: 1 1 100%;
+    min-width: 0;
+    animation: fade-in-up 0.8s ease-out both;
 
-  &:nth-child(2) {
-    animation-delay: 0.12s;
-  }
-  &:nth-child(3) {
-    animation-delay: 0.24s;
-  }
-  &:nth-child(4) {
-    animation-delay: 0.36s;
-  }
+    &:nth-child(2) {
+        animation-delay: 0.12s;
+    }
 
-  &__link {
+    &:nth-child(3) {
+        animation-delay: 0.24s;
+    }
+
+    &:nth-child(4) {
+        animation-delay: 0.36s;
+    }
+
+    // Зображення заповнює всю картку
+    img {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+        transition: opacity 1s ease-out;
+    }
+
+    @include respond-to(tablet) {
+        flex-basis: calc(50% - 1.25rem);
+    }
+
+    @include respond-to(desktop) {
+        flex-basis: calc(25% - 1.875rem);
+    }
+}
+
+.featured-card__link {
     position: relative;
     display: flex;
     align-items: flex-end;
     min-height: 26rem;
     overflow: hidden;
-    color: #ffffff;
+    color: $white;
     background-color: $dark-blue;
     text-decoration: none;
     transition: color 0.6s ease-out;
-  }
-
-  img {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.85;
-    transition: opacity 1s ease-out;
-  }
 }
 
+// Затемнення/освітлення нижньої частини картки
 .shadow_featured {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  width: 100%;
-  min-height: 75%;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85));
-  opacity: 1;
-  transition: opacity 2s ease-out;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    min-height: 75%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85));
+    opacity: 1;
+    transition: opacity 2s ease-out;
 }
 
+// =========================================================
+// 2. main-container та блок «Новини університету»
+// =========================================================
 .main-container {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
-.news-section {
-  &__title {
+.news-section__title {
     margin: 0 0 3rem;
-    font-family: $font-heading;
-    font-size: 2.2rem;
+    font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+    font-size: $font-size-section-title;
     font-weight: 400;
     line-height: 1.3;
     text-align: center;
 
     a {
-      color: $text-color;
-      border-bottom: 2px solid #0076a8;
-      transition: color 2s ease-out, border-color 2s ease-out;
+        color: $text-color;
+        border-bottom: 2px solid #0076a8;
+        transition: color 2s ease-out, border-color 2s ease-out;
 
-      &:hover,
-      &:focus {
-        color: #0076a8;
-        border-bottom-color: $secondary-color;
-        text-decoration: none;
-      }
+        &:hover,
+        &:focus {
+            color: #0076a8;
+            border-bottom-color: $secondary-color;
+            text-decoration: none;
+        }
     }
-  }
+
+    @include respond-to(desktop) {
+        font-size: 2.4rem;
+    }
 }
 
+// ---------- CSS GRID для сітки новин ----------
 .news-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+
+    @include respond-to(tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 .news-card {
-  min-width: 0;
-  background-color: #f6f6f6;
-  animation: fade-in-up 0.8s ease-out both;
+    min-width: 0;
+    background-color: #f6f6f6;
+    animation: fade-in-up 0.8s ease-out both;
 
-  > a {
-    display: block;
-    height: 100%;
-    color: $muted-color;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    > a {
+        display: block;
+        height: 100%;
+        color: $muted;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
 
-    &:hover,
-    &:focus {
-      color: $muted-color;
-      text-decoration: none;
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(37, 39, 117, 0.12);
+        &:hover,
+        &:focus {
+            color: $muted;
+            text-decoration: none;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(37, 39, 117, 0.12);
+        }
     }
 
-    &:hover img,
-    &:focus img {
-      opacity: 0.65;
+    .img-responsive {
+        display: block;
+        width: 100%;
+        height: auto;
     }
-  }
 
-  .img-responsive {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+    a:hover img,
+    a:focus img {
+        opacity: 0.65;
+    }
 
-  h3 {
-    margin: 15px 0 0;
-    padding: 0 15px 30px;
-    font-family: $font-heading;
-    font-size: 1.8rem;
-    font-weight: 700;
-    line-height: 2.1rem;
-  }
+    h3 {
+        margin: 15px 0 0;
+        padding: 0 15px 30px;
+        font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+        font-size: $font-size-h3;
+        font-weight: 700;
+        line-height: 2.1rem;
+    }
 }
 
 .news_teaser {
-  font-family: $font-heading;
+    font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
 
-  img {
-    position: relative;
-    z-index: 1;
-    margin-bottom: -12px;
-    border-bottom: 2px solid #757575;
-    transition: opacity 2s ease-out;
-  }
+    img {
+        position: relative;
+        z-index: 1;
+        margin-bottom: -12px;
+        border-bottom: 2px solid #757575;
+        transition: opacity 2s ease-out;
+    }
 
-  span {
-    position: relative;
-    z-index: 2;
-    display: inline-block;
-    margin-left: 15px;
-    padding: 5px 7px;
-    color: #ffffff;
-    font-size: 1.3rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    background-color: #757575;
-  }
+    span {
+        position: relative;
+        z-index: 2;
+        display: inline-block;
+        margin-left: 15px;
+        padding: 5px 7px;
+        color: $white;
+        font-size: $font-size-small;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        background-color: #757575;
+    }
 }
 
-// Responsive using respond-to mixin (per lab instructions)
-@include respond-to(tablet) {
-  .featured-card {
-    flex-basis: calc(50% - 1.25rem);
-  }
-  .news-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  #featured_container h2 {
-    font-size: 2rem;
-  }
-}
-
-@include respond-to(desktop) {
-  .featured-card {
-    flex-basis: calc(25% - 1.875rem);
-  }
-  .news-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  #featured_container h2 {
-    padding: 1.5rem;
-    font-size: 1.8rem;
-  }
-  .news-section__title {
-    font-size: 2.4rem;
-  }
-}
-
+// Великі екрани: трохи більші заголовки, як на оригінальному сайті
 @media (min-width: 1200px) {
-  #featured_container h2 {
-    font-size: 2rem;
-  }
-  .news-section__title {
-    font-size: 2.8rem;
-  }
+    #featured_container h2 {
+        font-size: 2rem;
+    }
+
+    .news-section__title {
+        font-size: 2.8rem;
+    }
 }
 
+// =========================================================
+// 3. Анімації
+// =========================================================
 @keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+// Повага до налаштувань зменшення анімації в ОС
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
-footer {
-  padding: 2.5rem 0 3rem;
-  color: #777777;
-  font-size: 1.4rem;
-  text-align: center;
-  border-top: 1px solid #eeeeee;
 
-  p {
-    margin: 0;
-  }
-  code {
-    padding: 2px 5px;
-    color: $dark-blue;
-    background-color: #f4f4f4;
-  }
-}
